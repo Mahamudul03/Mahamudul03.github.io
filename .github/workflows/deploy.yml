@@ -1,0 +1,53 @@
+name: Deploy Personal Site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-personal-site"
+  cancel-in-progress: true
+
+jobs:
+  validate-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js for asset checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify JS syntax and encrypted vault integrity
+        run: |
+          node --check assets/js/main.js
+          node --check assets/js/studio.js
+          node -e "const v = JSON.parse(require('fs').readFileSync('assets/data/vault.enc.json', 'utf8')); if (v.cipher !== 'AES-256-GCM' || !v.ciphertext_b64) process.exit(1);"
+          if [ -f studio/private_dossier.local.json ]; then echo "Plaintext private dossier must not be committed"; exit 1; fi
+
+      - name: Stage static site artifact
+        run: |
+          mkdir -p _site/assets
+          cp index.html studio.html _site/
+          cp -r assets/css assets/js assets/images assets/data _site/assets/
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

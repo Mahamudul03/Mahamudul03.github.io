@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Resume Studio — Private Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #5a5c63;
+      --border: #e2dfd7;
+      --accent: #9a6b42;
+      --dark: #161618;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .studio-bar {
+      background: var(--dark);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .studio-bar h1 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+    }
+    .studio-bar a { color: #e5e5e7; text-decoration: none; font-size: 0.84rem; }
+    .lock-wrap {
+      max-width: 460px;
+      margin: 72px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 34px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+    }
+    .lock-wrap h2 {
+      font-family: "Playfair Display", serif;
+      margin: 0 0 8px;
+    }
+    .lock-wrap p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .workspace {
+      display: none;
+      max-width: 1320px;
+      margin: 22px auto;
+      padding: 0 18px 48px;
+      grid-template-columns: 440px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .workspace.unlocked { display: grid; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-family: "Playfair Display", serif;
+      font-size: 1.08rem;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      background: var(--dark);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent); }
+    button.secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: var(--bg); }
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .chat-box {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      padding: 10px;
+      background: #fcfbfa;
+      font-size: 0.84rem;
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
+    /* Printable Formal 1-Page Resume Canvas */
+    .resume-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 28px 34px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+      font-family: "Times New Roman", Georgia, serif;
+      color: #111827;
+      font-size: 10pt;
+      line-height: 1.34;
+    }
+    .resume-sheet .r-header { text-align: center; margin-bottom: 10px; }
+    .resume-sheet h2.r-name {
+      margin: 0 0 3px;
+      font-size: 17pt;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .resume-sheet .r-contact { font-size: 9.2pt; color: #374151; }
+    .resume-sheet .r-sec { margin-top: 9px; }
+    .resume-sheet .r-sec-title {
+      font-size: 9.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #111827;
+      padding-bottom: 1px;
+      margin-bottom: 5px;
+    }
+    .resume-sheet .r-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      gap: 10px;
+    }
+    .resume-sheet ul { margin: 2px 0 5px 17px; padding: 0; }
+    .resume-sheet li, .resume-sheet p { margin: 2px 0 4px; text-align: justify; }
+    @media (max-width: 980px) {
+      .workspace.unlocked { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4; margin: 11mm 14mm; }
+      body { background: #ffffff; }
+      .studio-bar, .controls-col, .no-print { display: none !important; }
+      .workspace.unlocked { display: block; margin: 0; padding: 0; }
+      .resume-sheet { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar no-print">
+    <div>
+      <h1>Owner Resume Studio · Private Encrypted Workspace</h1>
+    </div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <span id="bridge-status" style="font-size:0.78rem; color:#cbd5e1;">GitHub AI Bridge: Checking...</span>
+      <a href="index.html">&larr; Public Portfolio</a>
+    </div>
+  </header>
+
+  <!-- Gate Visible to Public Visitors -->
+  <section class="lock-wrap" id="lock-screen">
+    <h2>Private Vault Locked</h2>
+    <p>
+      Extended transcript records, phone contact, references, and AI tailoring tools are AES-256-GCM
+      encrypted and unreadable without the owner passphrase.
+    </p>
+    <label for="vault-passphrase">Owner Passphrase</label>
+    <input id="vault-passphrase" type="password" placeholder="Enter passphrase" autocomplete="current-password" />
+    <div class="btn-row">
+      <button id="unlock-btn" type="button">Unlock Workspace</button>
+    </div>
+    <p class="status-note" id="lock-error"></p>
+  </section>
+
+  <!-- Unlocked Studio -->
+  <main class="workspace" id="studio-workspace">
+    <div class="controls-col no-print">
+      <div class="card">
+        <h3>1. Role Focus &amp; Job Description</h3>
+        <label for="role-preset">Target Profile Mode</label>
+        <select id="role-preset">
+          <option value="marketing">Marketing Strategy &amp; Brand Growth</option>
+          <option value="video">AI Video Production &amp; GenAI Media</option>
+          <option value="data">Data Analytics &amp; Quantitative Ops</option>
+          <option value="research">Research Assistant / MS–PhD Applications</option>
+          <option value="hybrid">Hybrid Multi-Disciplinary Blend</option>
+        </select>
+
+        <label for="jd-input">Paste Job Description or Interview Context</label>
+        <textarea id="jd-input" placeholder="Paste job posting, requirements, or target role description..."></textarea>
+
+        <label for="extra-context">Personal Extra Situation / Notes (Saved in Browser Only)</label>
+        <textarea id="extra-context" placeholder="Add situation-specific points, portfolio highlights, or priorities..."></textarea>
+
+        <div class="btn-row" style="align-items:center;">
+          <input id="include-refs" type="checkbox" style="width:auto;" />
+          <label for="include-refs" style="margin:0; text-transform:none; letter-spacing:0;">Include References</label>
+        </div>
+
+        <div class="btn-row">
+          <button id="build-instant-btn" type="button">Tailor Resume Instantly</button>
+          <button id="print-pdf-btn" type="button" class="secondary">Print / Export PDF</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. GitHub Models AI Chat (Private Owner Bridge)</h3>
+        <p class="status-note" style="margin-top:0;">
+          Runs against GitHub Models (`openai/gpt-4o-mini` / `gpt-4.1`) via `python studio/ai_resume_server.py`
+          (local or GitHub Codespaces) or your optional free Cloudflare Worker.
+        </p>
+        <label for="bridge-url">Bridge URL</label>
+        <input id="bridge-url" type="text" value="http://127.0.0.1:8787" />
+
+        <label for="gh-model">GitHub Model</label>
+        <select id="gh-model">
+          <option value="openai/gpt-4o-mini">openai/gpt-4o-mini</option>
+          <option value="openai/gpt-4.1">openai/gpt-4.1</option>
+          <option value="meta/llama-3.3-70b-instruct">meta/llama-3.3-70b-instruct</option>
+        </select>
+
+        <label for="gh-pat">Optional GitHub PAT (`models:read`, session only)</label>
+        <input id="gh-pat" type="password" placeholder="Leave blank when local server uses gh auth token" />
+
+        <label for="ai-instruction">Prompt / Question to GitHub AI</label>
+        <textarea id="ai-instruction" style="min-height:66px;" placeholder="e.g., Rewrite summary and 3 bullets for an AI Video &amp; Growth role..."></textarea>
+
+        <div class="btn-row">
+          <button id="ask-ai-btn" type="button">Ask GitHub AI</button>
+          <button id="copy-prompt-btn" type="button" class="secondary">Copy Prompt for GitHub.com</button>
+        </div>
+        <div class="chat-box" id="ai-output">Unlock vault and launch local bridge or copy prompt to chat with GitHub Models using your verified dossier.</div>
+      </div>
+
+      <div class="card">
+        <h3>3. Vault Security &amp; Passphrase Rotation</h3>
+        <label for="new-passphrase">Change Vault Passphrase &amp; Export Encrypted JSON</label>
+        <input id="new-passphrase" type="password" placeholder="New strong passphrase" />
+        <div class="btn-row">
+          <button id="rotate-vault-btn" type="button" class="secondary">Download Re-Encrypted Vault</button>
+          <button id="lock-now-btn" type="button" class="secondary">Lock Studio</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Printable Resume Sheet -->
+    <div>
+      <div class="resume-sheet" id="resume-preview"></div>
+    </div>
+  </main>
+
+  <script src="assets/js/studio.js"></script>
+</body>
+</html>
