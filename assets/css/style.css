@@ -767,8 +767,8 @@ a {
   flex: 1;
   min-width: 0;
   border: 1px solid var(--border-hairline);
-  padding: 8px 10px;
-  font-size: 0.82rem;
+  padding: 8px 7px;
+  font-size: 0.74rem;
   background: #ffffff;
 }
 
