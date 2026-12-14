@@ -95,6 +95,21 @@
   // Milestones interactive carousel
   const milestones = [
     {
+      kicker: "Organizational Leadership",
+      title: "Co-Founder & President — RSBRU",
+      desc: "Co-founded Research Society - BRUR (2025–Present), leading campus AI & methodology workshops.",
+    },
+    {
+      kicker: "Flagship OSINT System",
+      title: "The Sentinel Project — Live Observatory",
+      desc: "GDELT-style global safety monitor uniting MapLibre 3D/2D maps, live news feeds, and EN/BN rumor verification.",
+    },
+    {
+      kicker: "Youth Innovation & Field Work",
+      title: "BRAC Carnival of Change (2025)",
+      desc: "Active contributor across BRAC youth carnivals and the Amra Notun changemaker community.",
+    },
+    {
       kicker: "Presentation Award",
       title: "Best Presenter — Cogniverse 1.0",
       desc: "Recognized for structured delivery and visual clarity at the BRUR Business Club competition.",
@@ -102,17 +117,12 @@
     {
       kicker: "National Research Stage",
       title: "1st Undergraduate Research Summit",
-      desc: "Presented an undergraduate research proposal at the TSC Auditorium, University of Dhaka (Mar 2023).",
-    },
-    {
-      kicker: "Leadership Cohort",
-      title: "AI-Integrated Leadership Program",
-      desc: "Completed Aspire Institute AILP (sponsored by Adobe, Dec 2025) and Aspire Leaders Program (Nov 2024).",
+      desc: "Presented undergraduate research at the TSC Auditorium, University of Dhaka (Certificate of Participation, 2023).",
     },
     {
       kicker: "Applied Industry Research",
       title: "Research Assistant — HIAR",
-      desc: "Conducted unsupervised stock-market anomaly screening and verification workflows (Jan–Dec 2025).",
+      desc: "Conducted unsupervised stock-market anomaly screening and structured verification workflows (Jan–Dec 2025).",
     },
   ];
   let slideIdx = 0;
