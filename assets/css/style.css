@@ -765,6 +765,10 @@ a {
   color: #ffffff;
 }
 
+.featured-story.is-hidden {
+  display: none;
+}
+
 .featured-story-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -1410,10 +1414,12 @@ a {
 
 .conf-hero-media {
   position: relative;
-  min-height: 360px;
+  display: block;
+  min-height: 290px;
+  max-height: 360px;
   overflow: hidden;
   background: #0f0f12;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 
 .conf-hero-media img {

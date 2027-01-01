@@ -47,7 +47,7 @@
 
   // Category filter tabs + Tag chip triggers
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const workCards = document.querySelectorAll(".work-card");
+  const workCards = document.querySelectorAll(".work-card, .featured-story[data-category]");
 
   function applyFilter(category) {
     filterBtns.forEach((b) => {
