@@ -92,8 +92,63 @@
     });
   }
 
+  // One-click share URL copy buttons
+  document.querySelectorAll(".copy-share-btn[data-copy-url]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = btn.getAttribute("data-copy-url") || window.location.href;
+      const originalText = btn.textContent || "Copy Share Link";
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = "Link Copied!";
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      } catch {
+        window.prompt("Copy this link:", url);
+      }
+    });
+  });
+
+  // Conference photo lightbox viewer
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    document.querySelectorAll("[data-lightbox-src]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const src = trigger.getAttribute("data-lightbox-src");
+        const cap = trigger.getAttribute("data-lightbox-caption") || "";
+        if (!src) return;
+        lightboxImg.setAttribute("src", src);
+        lightboxImg.setAttribute("alt", cap);
+        lightboxCaption.textContent = cap;
+        lightbox.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.setAttribute("src", "");
+    }
+
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+    });
+  }
+
   // Milestones interactive carousel
   const milestones = [
+    {
+      kicker: "Recent Conference · Dec 2026",
+      title: "Oral Presenter — 2nd ISRC 2026 (DU)",
+      desc: "Presented 'Why Formal Autonomy Alone Falls Short' at DU Senate Bhaban (ID: ISRC-2026-2700) and held 1-on-1 talks with three keynote speakers.",
+    },
     {
       kicker: "Organizational Leadership",
       title: "Co-Founder & President — RSBRU",

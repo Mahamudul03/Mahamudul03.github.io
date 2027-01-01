@@ -39,7 +39,7 @@ jobs:
       - name: Stage static site artifact
         run: |
           mkdir -p _site/assets
-          cp index.html studio.html _site/
+          cp index.html studio.html isrc-2026.html _site/
           cp -r assets/css assets/js assets/images assets/data _site/assets/
           touch _site/.nojekyll
 
