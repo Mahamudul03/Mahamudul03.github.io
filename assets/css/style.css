@@ -1426,7 +1426,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 72%;
   transition: transform 0.65s var(--ease-editorial);
 }
 
